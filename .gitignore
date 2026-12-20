@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Storage created on start (reset by deleting it)
+backend/data.db
+backend/data.db-wal
+backend/data.db-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Test and tool scratch output
+.pytest_cache/
+_shts/
+_shot*.png
+_bench*.py
+_replay_http.py
+_replay*.txt
+out.txt
+
+# The brief and the sample data are confidential: never commit or publish them.
+Massive_SDE_Assignment_Round1.pdf
+charger_events.json
