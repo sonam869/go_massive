@@ -75,7 +75,8 @@ python -m pytest
 
 58 tests, about 10 seconds. They skip cleanly when `charger_events.json` is not next to the
 project, because the brief asks us not to ship it — so a fresh unzip reports `50 passed, 8
-skipped`, and `58 passed` once you drop the data file into `backend/`.
+skipped`, and `58 passed` once you put `charger_events.json` at the top of the project (or in
+`backend/`) — the replay test looks in both places.
 
 ## Reproduce the section 08 checks by hand
 
