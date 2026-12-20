@@ -73,9 +73,9 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pytest
 ```
 
-58 tests, about 10 seconds. Two of them replay the whole sample file (`pytest -q` still runs
-them); they skip cleanly when `charger_events.json` is not next to the project, because the
-brief asks us not to ship it.
+58 tests, about 10 seconds. They skip cleanly when `charger_events.json` is not next to the
+project, because the brief asks us not to ship it — so a fresh unzip reports `50 passed, 8
+skipped`, and `58 passed` once you drop the data file into `backend/`.
 
 ## Reproduce the section 08 checks by hand
 
@@ -202,6 +202,12 @@ parts where the AI's default was wrong for this brief.
 * It validated with one `if` chain per event type; I collapsed that into a `KNOWN_TYPES` set plus
   the base-field / session-field split, so section 03's table is a data structure instead of six
   branches to keep in sync.
+* Its Refresh button re-rendered with whatever instant was already in the URL state instead of the
+  one typed into the box, and on the Sessions page — which has no instant box — the button was
+  never wired up at all. Caught by driving the console with Playwright at a fixed `at` and
+  comparing with the API's own answer: the dashboard said 4 chargers silent where the API said
+  `["CHG-591"]`. Both fixed by routing every trigger through one `apply()` that saves the input
+  first; re-checked at the same instant and the two agree.
 
 **One bug the AI put into my code, and how I caught it.** While changing the dashboard's energy
 readouts I let the assistant patch the files with a scripted find-and-replace instead of editing

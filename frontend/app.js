@@ -129,34 +129,48 @@ function setBusy(busy) {
   }
 }
 
-/** The "as of" control, shared by the dashboard and the chargers page. */
-function mountAtControl(onApply) {
+/** The "as of" control and the Refresh button, shared by all three pages.
+
+    Refresh always re-reads the input first: on the dashboard and the chargers
+    page an edited instant must take effect on the click, and on the sessions
+    page there is no input at all, only the button. */
+function mountControls(onApply) {
   const input = document.getElementById("at");
   const latest = document.getElementById("use-latest");
   const hint = document.getElementById("at-hint");
   const refresh = document.getElementById("refresh");
-  if (!input) return null;
 
-  input.value = atStore.get();
+  const updateHint = () => {
+    if (!hint) return;
+    hint.textContent = input && input.value.trim()
+      ? "Any UTC offset is accepted."
+      : "Blank means the latest event timestamp ingested.";
+  };
 
   const apply = () => {
-    atStore.set(input.value.trim());
-    if (hint) hint.textContent = input.value.trim() ? "Any UTC offset is accepted." : "Blank means the latest event timestamp ingested.";
+    if (input) atStore.set(input.value.trim());
+    updateHint();
     onApply();
   };
 
-  input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") apply();
-  });
+  if (input) {
+    input.value = atStore.get();
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") apply();
+    });
+  }
+
   if (latest) {
     latest.addEventListener("click", () => {
-      input.value = "";
+      if (input) input.value = "";
       apply();
     });
   }
-  if (refresh) refresh.addEventListener("click", () => onApply());
 
-  return { apply, input };
+  if (refresh) refresh.addEventListener("click", apply);
+
+  updateHint();
+  return apply;
 }
 
 /* ---------------------------------------------------------------- dashboard */
@@ -291,6 +305,6 @@ async function load() {
 document.addEventListener("DOMContentLoaded", () => {
   markCurrentNav();
   // Pages with an "as of" control re-render when it is applied or refreshed.
-  mountAtControl(load);
+  mountControls(load);
   load();
 });
