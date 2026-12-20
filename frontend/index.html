@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Charger operations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+  <header class="topbar">
+    <div class="brand">Massive Charging <span>· operations</span></div>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html">Dashboard</a>
+      <a href="chargers.html">Chargers</a>
+      <a href="sessions.html">Sessions</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="visually-hidden" role="status" id="as-of-status"></p>
+
+    <section class="controls" aria-labelledby="at-heading">
+      <div class="field">
+        <label class="field__label" for="at" id="at-heading">As of (ISO-8601)</label>
+        <input class="field__input" id="at" name="at" type="text" autocomplete="off"
+               placeholder="2026-11-02T08:27:14Z" aria-describedby="at-hint">
+        <p class="field__hint" id="at-hint">Blank means the latest event timestamp ingested. Any UTC offset is accepted.</p>
+      </div>
+      <button class="btn btn--quiet" id="use-latest" type="button">Use latest</button>
+      <button class="btn" id="refresh" type="button">Refresh</button>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <section class="annunciator" id="annunciator" aria-labelledby="annunciator-label">
+      <div class="annunciator__label" id="annunciator-label">Silent chargers<span class="annunciator__asof"> · at <span class="cell-id" id="as-of">…</span></span></div>
+      <div class="annunciator__value" id="offline-count" aria-live="polite">–</div>
+      <ul class="annunciator__ids" id="offline-ids"></ul>
+      <p class="field__hint annunciator__note" id="annunciator-note"></p>
+    </section>
+
+    <section class="readouts" aria-label="Counts">
+      <div class="readout">
+        <div class="readout__label">Online</div>
+        <div class="readout__value" id="online-count">–</div>
+        <div class="readout__note" id="online-count-note">Chargers with a heartbeat ≤ 300 s old</div>
+      </div>
+      <div class="readout readout--warn">
+        <div class="readout__label">Offline</div>
+        <div class="readout__value" id="offline-total">–</div>
+        <div class="readout__note" id="offline-total-note">None silent</div>
+      </div>
+      <div class="readout">
+        <div class="readout__label">Energy, completed</div>
+        <div class="readout__value" id="energy-completed">–</div>
+        <div class="readout__note" id="energy-completed-note">—</div>
+      </div>
+      <div class="readout">
+        <div class="readout__label">Energy, in progress</div>
+        <div class="readout__value" id="energy-progress">–</div>
+        <div class="readout__note" id="energy-progress-note">—</div>
+      </div>
+      <div class="readout readout--warn">
+        <div class="readout__label">Sessions missing a start</div>
+        <div class="readout__value" id="missing-count">–</div>
+        <div class="readout__note" id="missing-count-note">Left out of both energy totals</div>
+      </div>
+    </section>
+
+    <p class="footnote">
+      Read-only. Numbers come straight from the API: <span class="cell-id" id="api-base"></span>.
+      Silent means no heartbeat within 300 s of the instant shown; session events never keep a charger online.
+    </p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("api-base").textContent = api.base;
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sessions · Charger operations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="sessions">
+  <header class="topbar">
+    <div class="brand">Massive Charging <span>· operations</span></div>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html">Dashboard</a>
+      <a href="chargers.html">Chargers</a>
+      <a href="sessions.html">Sessions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="controls" aria-labelledby="sessions-controls">
+      <div class="field">
+        <span class="field__label" id="sessions-controls">Every session ingested so far</span>
+        <p class="field__hint">
+          Status is completed, in progress, or missing start. A session we cannot measure shows no energy and is
+          not billed.
+        </p>
+      </div>
+      <button class="btn" id="refresh" type="button">Refresh</button>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <section class="readouts" aria-label="Energy totals">
+      <div class="readout">
+        <div class="readout__label">Energy, completed</div>
+        <div class="readout__value" id="completed-total">–</div>
+        <div class="readout__note" id="completed-note">—</div>
+      </div>
+      <div class="readout">
+        <div class="readout__label">Energy, in progress</div>
+        <div class="readout__value" id="progress-total">–</div>
+        <div class="readout__note" id="progress-note">—</div>
+      </div>
+      <div class="readout readout--warn">
+        <div class="readout__label">Missing a start</div>
+        <div class="readout__value" id="missing-total">–</div>
+        <div class="readout__note">Not billed · no energy shown</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="sessions-title">
+      <div class="panel__head">
+        <h1 class="panel__title" id="sessions-title">Sessions</h1>
+        <p class="panel__meta" id="sessions-meta">loading…</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Session</th>
+              <th scope="col">Charger</th>
+              <th scope="col">Status</th>
+              <th scope="col" style="text-align: right;">Energy</th>
+            </tr>
+          </thead>
+          <tbody id="sessions-body"></tbody>
+        </table>
+      </div>
+      <p class="state" id="sessions-empty" hidden>No sessions ingested yet.</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

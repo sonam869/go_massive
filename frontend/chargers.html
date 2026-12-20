@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chargers · Charger operations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chargers">
+  <header class="topbar">
+    <div class="brand">Massive Charging <span>· operations</span></div>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html">Dashboard</a>
+      <a href="chargers.html">Chargers</a>
+      <a href="sessions.html">Sessions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="controls" aria-labelledby="at-heading">
+      <div class="field">
+        <label class="field__label" for="at" id="at-heading">As of (ISO-8601)</label>
+        <input class="field__input" id="at" name="at" type="text" autocomplete="off"
+               placeholder="2026-11-02T08:27:14Z" aria-describedby="at-hint">
+        <p class="field__hint" id="at-hint">Blank means the latest event timestamp ingested. Any UTC offset is accepted.</p>
+      </div>
+      <label class="field__hint" for="only-offline">
+        <input type="checkbox" id="only-offline"> Offline only
+      </label>
+      <button class="btn btn--quiet" id="use-latest" type="button">Use latest</button>
+      <button class="btn" id="refresh" type="button">Refresh</button>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <section class="panel" aria-labelledby="chargers-title">
+      <div class="panel__head">
+        <h1 class="panel__title" id="chargers-title">Chargers</h1>
+        <p class="panel__meta" id="chargers-meta">loading…</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Charger</th>
+              <th scope="col">Status</th>
+              <th scope="col">Last heartbeat</th>
+              <th scope="col">First seen</th>
+            </tr>
+          </thead>
+          <tbody id="chargers-body"></tbody>
+        </table>
+      </div>
+      <p class="state" id="chargers-empty" hidden>No charger matches this view at that instant.</p>
+    </section>
+
+    <p class="footnote">
+      A charger is offline when it has at least one event at or before the chosen instant and no heartbeat
+      within 300 s of it. First seen is the charger's earliest event; only heartbeats keep a charger online.
+    </p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("only-offline").addEventListener("change", load);
+  </script>
+</body>
+</html>
